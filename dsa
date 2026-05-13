@@ -1,0 +1,18 @@
+def getSum(a: int, b: int) -> int:
+    # 32-bit mask in hexadecimal
+    MASK = 0xFFFFFFFF
+    MAX_INT = 0x7FFFFFFF
+
+    while b != 0:
+        # XOR for sum without carry
+        sum_without_carry = (a ^ b) & MASK
+        # AND + shift for carry
+        carry = ((a & b) << 1) & MASK
+        a, b = sum_without_carry, carry
+
+    # Handle negative numbers
+    return a if a <= MAX_INT else ~(a ^ MASK)
+
+# Example usage
+print(getSum(1, 2))   # Output: 3
+print(getSum(-2, 3))  # Output: 1
